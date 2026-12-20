@@ -1,0 +1,8 @@
+[server]
+maxUploadSize = 25   # MB; keep >= MAX_UPLOAD_MB in .env
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2b5fb4"
