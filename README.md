@@ -3,6 +3,11 @@
 Upload research papers (PDF), ask questions, summarise, compare and mine them for insights. Every answer is
 grounded in retrieved passages and shown with **source PDF, page number, excerpt and a retrieval-similarity score**.
 
+## 🚀 Live Demo
+
+**Try ResearchGPT:** https://researchgpt---ai-powered-scientific-research-assistant-5lljkkw.streamlit.app/
+
+Explore AI-powered research paper analysis, summarization, question answering, and paper comparison.
 ## 1. Problem statement
 Reading many papers is slow, and general-purpose chatbots answer from memory and can invent citations.
 ResearchGPT answers **only from the PDFs you upload**. If the documents lack the answer it says:
@@ -47,31 +52,49 @@ Groq API (OpenAI-compatible) or local Ollama | ReportLab (PDF export) | pytest.
 
 ## 4. Project structure
 ```
-app.py                 entry point + navigation          pages/   the 8 Streamlit pages
-src/config.py          env-based settings                src/pdf_processor.py  validation, PyMuPDF, cleaning, OCR detection
-src/chunking.py        sentence-aware chunker            src/embeddings.py     embedding backends
-src/vector_store.py    persistent FAISS store            src/retriever.py      top-k + similarity filter
-src/rag_pipeline.py    Q&A, prompt-injection handling    src/llm_provider.py   Groq / Ollama / none
-src/summarizer.py      summaries, compare, TXT/PDF       src/citation.py       citation building + validation
-src/workspace.py       wires everything together         src/ui.py             Streamlit helpers
-tests/                 pytest suite                      scripts/              sample-PDF generator, retrieval evaluation
-data/samples/          2 synthetic sample papers         vector_store/         persisted index (git-ignored)
+
+ResearchGPT/
+│
+├── app.py
+├── pages/
+├── src/
+├── tests/
+├── scripts/
+├── data/
+│   └── samples/
+├── .streamlit/
+├── README.md
+├── requirements.txt
+├── requirements-lite.txt
+└── .gitignore
+
 ```
 
 ## 5. Setup
-```bash
-unzip ResearchGPT-Scientific-Assistant.zip && cd ResearchGPT-Scientific-Assistant
-python3 -m venv .venv && source .venv/bin/activate          # Windows: .venv\Scripts\activate
 
-# Option A - full install (semantic search; downloads PyTorch + a ~90 MB model on first run)
+# 1. Clone the repository
+git clone https://github.com/Riddhi1606/ResearchGPT---AI-Powered-Scientific-Research-Assistant.git
+
+# 2. Open project folder
+cd ResearchGPT---AI-Powered-Scientific-Research-Assistant
+
+# 3. Create virtual environment
+python -m venv .venv
+
+# 4. Activate environment (Windows)
+.venv\Scripts\activate
+
+# 5. Install dependencies
 pip install -r requirements.txt
-# Option B - lightweight install (no PyTorch; lexical search only)
-pip install -r requirements-lite.txt
 
-cp .env.example .env            # then edit .env (see below)
-streamlit run app.py            # opens http://localhost:8501
-```
-Without any API key the app still works in **retrieval-only mode**.
+# 6. Configure API key
+# Copy .env.example to .env and add your GROQ_API_KEY
+
+# 7. Run application
+streamlit run app.py
+
+# 8. Run tests
+python -m pytest tests -q
 
 ### API key configuration
 1. Create a key at <https://console.groq.com>.
@@ -120,8 +143,14 @@ regression check, not evidence of general accuracy. Re-run it with the semantic 
   app runs out of memory, use the contents of `requirements-lite.txt` as `requirements.txt` and add `EMBEDDING_BACKEND = "hashing"` to Secrets.
 * **Hugging Face Spaces**: create a Streamlit (or Docker) Space, push the repo, add `GROQ_API_KEY` and `WORKSPACE_MODE=session`
   as Space *secrets/variables*. HF Spaces can download the embedding model from the Hub.
-* Neither deployment path was executed during development (see below). Verify on your first deploy.
+### Live Deployment
 
+ResearchGPT is deployed on Streamlit Community Cloud.
+
+- **Live Application:** https://researchgpt---ai-powered-scientific-research-assistant-5lljkkw.streamlit.app/
+- **Source Code:** [GitHub Repository](https://github.com/Riddhi1606/ResearchGPT---AI-Powered-Scientific-Research-Assistant)
+
+The application has been deployed and tested. Deployment environment limitations may affect model availability and persistence of uploaded files.
 ## 9. Known limitations
 * Scanned/image-only PDFs are detected and rejected; OCR is not built in (use `ocrmypdf`, then re-upload).
 * Tables, equations and figures are not parsed; two-column layouts rely on PyMuPDF's reading order.
