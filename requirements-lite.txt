@@ -1,0 +1,9 @@
+# Everything except sentence-transformers/torch. Use with EMBEDDING_BACKEND=hashing (lexical search).
+streamlit>=1.36
+pymupdf>=1.24
+faiss-cpu>=1.8
+numpy>=1.26
+requests>=2.31
+python-dotenv>=1.0
+reportlab>=4.0
+pytest>=8.0
